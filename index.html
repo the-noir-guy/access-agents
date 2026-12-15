@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launcher</title>
+<style>
+  body { font-family: sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; }
+  a { display: block; padding: 12px; margin: 8px 0; background: #eee; border-radius: 8px; text-decoration: none; color: #000; }
+  a:hover { background: #ddd; }
+</style>
+</head>
+<body>
+<h1>Launcher</h1>
+<a href="chromeprofile://openminivideo1">Mini video 1</a>
+<a href="chromeprofile://openminivideo2">Mini video 2</a>
+<a href="chromeprofile://openminivideo3">Mini video 3</a>
+<a href="chromeprofile://openminivideo4">Mini video 4</a>
+<a href="chromeprofile://openminivideo5">Mini video 5</a>
+<a href="chromeprofile://openminivideo6">Mini video 6</a>
+<a href="chromeprofile://openminivideo7">Mini video 7</a>
+<a href="chromeprofile://openminivideo8">Mini video 8</a>
+<a href="chromeprofile://openminivideo9">Mini video 9</a>
+<a href="chromeprofile://openminivideo10">Mini video 10</a>
+<a href="chromeprofile://openminivideo11">Mini video 11</a>
+<a href="chromeprofile://openminivideo12">Mini video 12</a>
+<a href="chromeprofile://openminivideo13">Mini video 13</a>
+<a href="chromeprofile://openmanagerai">Manager AI</a>
+
+<script>
+  // https://USER.github.io/REPO/#minivideo3 auto-launches that link
+  function launch() {
+    const k = location.hash.slice(1);
+    if (k) location.href = "chromeprofile://open" + encodeURIComponent(k);
+  }
+  launch();
+  addEventListener("hashchange", launch);
+</script>
+</body>
+</html>
