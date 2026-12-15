@@ -1,17 +1,49 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e0e10">
 <title>Launcher</title>
+
+<script>
+  // Runs immediately: if opened via a hash link, set the tab title right away
+  // so the VBS script can find and close this tab.
+  if (location.hash.length > 1) document.title = "Launching";
+</script>
+
 <style>
-  body { font-family: sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; }
-  a { display: block; padding: 12px; margin: 8px 0; background: #eee; border-radius: 8px; text-decoration: none; color: #000; }
-  a:hover { background: #ddd; }
+  :root { color-scheme: dark; }
+  html, body { background: #0e0e10; }
+  body {
+    color: #e6e6e9;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    max-width: 480px;
+    margin: 40px auto;
+    padding: 0 16px;
+  }
+  h1 { font-size: 1.4rem; font-weight: 600; margin-bottom: 16px; }
+  a {
+    display: block;
+    padding: 12px 14px;
+    margin: 8px 0;
+    background: #1b1b1f;
+    border: 1px solid #2a2a30;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #e6e6e9;
+  }
+  a:hover { background: #25252b; border-color: #3a3a42; }
+  #status { color: #8b8b94; margin-bottom: 16px; display: none; }
+  body.launching #status { display: block; }
+  body.launching h1, body.launching a { display: none; }
 </style>
 </head>
 <body>
 <h1>Launcher</h1>
+<div id="status">Launching…</div>
+
 <a href="chromeprofile://openminivideo1">Mini video 1</a>
 <a href="chromeprofile://openminivideo2">Mini video 2</a>
 <a href="chromeprofile://openminivideo3">Mini video 3</a>
@@ -28,10 +60,13 @@
 <a href="chromeprofile://openmanagerai">Manager AI</a>
 
 <script>
-  // https://USER.github.io/REPO/#minivideo3 auto-launches that link
   function launch() {
     const k = location.hash.slice(1);
-    if (k) location.href = "chromeprofile://open" + encodeURIComponent(k);
+    if (k) {
+      document.title = "Launching";
+      document.body.classList.add("launching");
+      location.href = "chromeprofile://open" + encodeURIComponent(k);
+    }
   }
   launch();
   addEventListener("hashchange", launch);
